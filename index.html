@@ -27,7 +27,7 @@
   var timer=setTimeout(fail,25000);
   fetch(API+'?api=pagina').then(function(r){if(!r.ok)throw Error('http');return r.text()}).then(function(h){
     if(done)return;if(h.indexOf('<html')<0)throw Error('formato');
-    done=true;clearTimeout(timer);document.open();document.write(h);document.close();
+    done=true;clearTimeout(timer);document.open();document.write(h);document.close();if(!document.title)document.title='ZARA Lencería · Colección';
   }).catch(function(){clearTimeout(timer);fail()});
 })();
 </script>
