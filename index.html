@@ -15,15 +15,17 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#111111">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 fill=%27%23111%27/%3E%3Ctext x=%2732%27 y=%2746%27 font-family=%27Georgia,serif%27 font-size=%2740%27 fill=%27%23fff%27 text-anchor=%27middle%27%3EZ%3C/text%3E%3C/svg%3E">
-<style>html,body{margin:0;background:#fff;color:#111;font:14px Arial,Helvetica,sans-serif}#zl{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px;box-sizing:border-box}#zl b{font-size:34px;font-weight:400;letter-spacing:9px}#zl small{font-size:10px;letter-spacing:4px}#zl p{color:#666;font-size:12px;letter-spacing:1px;line-height:1.8}#zl a{color:#111;font-weight:600}</style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&display=swap">
+<style>html,body{margin:0;background:#fff;color:#111;font:14px Arial,Helvetica,sans-serif}#zl{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:20px;box-sizing:border-box;animation:zlin 1s ease both}#zl b{font:500 54px 'Cormorant Garamond',Georgia,serif;letter-spacing:12px;margin-right:-12px}#zl small{font-size:10px;letter-spacing:5px;margin-right:-5px}#zl i{display:block;width:120px;height:1px;background:#eadfd5;margin-top:18px;overflow:hidden;position:relative}#zl i:after{content:'';position:absolute;left:-40%;top:0;width:40%;height:1px;background:#111;animation:zlbar 1.2s ease-in-out infinite}#zl p{color:#666;font-size:12px;letter-spacing:1px;line-height:1.8;min-height:1em;margin:6px 0 0}#zl a{color:#111;font-weight:600}@keyframes zlin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}@keyframes zlbar{to{left:100%}}</style>
 </head>
 <body>
-<div id="zl"><b>ZARA</b><small>LENCERÍA</small><p id="zlm">Cargando colección…</p></div>
+<div id="zl"><b>ZARA</b><small>LENCERÍA</small><i></i><p id="zlm"></p></div>
 <script>
 (function(){
   var API='https://script.google.com/macros/s/AKfycbzLgGBc_fm7T_MCdH8bCdLkP2SPF2UBFsO6zF7pp2xTEvEtSVXq_puGwMk1PLgVKHeD/exec';
   var done=false;
-  function fail(){if(done)return;done=true;document.getElementById('zlm').innerHTML='No pudimos cargar el catálogo.<br><a href="#" onclick="location.reload();return false">Reintentar</a> · <a href="https://wa.me/5491126651825">Escribinos por WhatsApp</a>'}
+  function fail(){if(done)return;done=true;var bar=document.querySelector('#zl i');if(bar)bar.style.display='none';document.getElementById('zlm').innerHTML='No pudimos cargar el catálogo.<br><a href="#" onclick="location.reload();return false">Reintentar</a> · <a href="https://wa.me/5491126651825">Escribinos por WhatsApp</a>'}
   var timer=setTimeout(fail,25000);
   fetch(API+'?api=pagina').then(function(r){if(!r.ok)throw Error('http');return r.text()}).then(function(h){
     if(done)return;if(h.indexOf('<html')<0)throw Error('formato');
