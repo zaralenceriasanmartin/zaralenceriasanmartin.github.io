@@ -32,7 +32,7 @@
   var timer=setTimeout(fail,25000);
   fetch(API+'?api=pagina').then(function(r){if(!r.ok)throw Error('http');return r.text()}).then(function(h){
     if(done)return;if(h.indexOf('<html')<0)throw Error('formato');
-    done=true;clearTimeout(timer);document.open();document.write(h);document.close();if(!document.title)document.title='ZARA Lencería · Colección';
+    done=true;clearTimeout(timer);document.open();document.write(h);document.close();if(!document.title)document.title='ZARA Lencería · Colección';[['apple-touch-icon','/apple-touch-icon.png','180x180'],['icon','/icon-192.png','192x192']].forEach(function(x){var l=document.createElement('link');l.rel=x[0];l.href=x[1];l.setAttribute('sizes',x[2]);document.head.appendChild(l)});var t=document.createElement('meta');t.name='apple-mobile-web-app-title';t.content='ZARA Lencería';document.head.appendChild(t);
   }).catch(function(){clearTimeout(timer);fail()});
 })();
 </script>
