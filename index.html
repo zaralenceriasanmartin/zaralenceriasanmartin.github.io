@@ -28,13 +28,24 @@
 (function(){
   var API='https://script.google.com/macros/s/AKfycbzLgGBc_fm7T_MCdH8bCdLkP2SPF2UBFsO6zF7pp2xTEvEtSVXq_puGwMk1PLgVKHeD/exec';
   var done=false;
+  function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
   function fail(){if(done)return;done=true;var bar=document.querySelector('#zl i');if(bar)bar.style.display='none';document.getElementById('zlm').innerHTML='No pudimos cargar el catálogo.<br><a href="#" onclick="location.reload();return false">Reintentar</a> · <a href="https://wa.me/5491126651825">Escribinos por WhatsApp</a>'}
-  var pre=fetch(API+'?api=datos').catch(function(){return null});var nf=window.fetch.bind(window);window.fetch=function(u,o){if(pre&&typeof u==='string'&&/\/exec\?api=datos$/.test(u)){var p=pre;pre=null;return p.then(function(r){return r&&r.ok?r:nf(u,o)})}return nf(u,o)};
+  function show(h){done=true;clearTimeout(timer);document.open();document.write(h);document.close();if(!document.title)document.title='ZARA Lencería · Colección';[['apple-touch-icon','/apple-touch-icon.png','180x180'],['icon','/icon-192.png','192x192']].forEach(function(x){var l=document.createElement('link');l.rel=x[0];l.href=x[1];l.setAttribute('sizes',x[2]);document.head.appendChild(l)});var t=document.createElement('meta');t.name='apple-mobile-web-app-title';t.content='ZARA Lencería';document.head.appendChild(t)}
+  // Última página y lista vistas en este celular: se muestran al instante y se renuevan por detrás.
+  var cD=ls('zlDatos1'),cP=ls('zlPagina1');
+  if(cD&&cD.indexOf('"products"')<0)cD=null;
+  if(cP&&(cP.indexOf('<html')<0||cP.indexOf('zlActualizar')<0))cP=null;
+  var fresh=fetch(API+'?api=datos').then(function(r){return r.ok?r.text():null}).then(function(t){if(t&&t.indexOf('"products"')>=0&&t.indexOf('"__error"')<0){ls('zlDatos1',t);return t}return null}).catch(function(){return null});
+  var nf=window.fetch.bind(window),used=false;
+  function resp(t){return new Response(t,{headers:{'Content-Type':'application/json'}})}
+  window.fetch=function(u,o){if(!used&&typeof u==='string'&&/\/exec\?api=datos$/.test(u)){used=true;
+    if(cD){fresh.then(function(t){if(!t||t===cD)return;var n=0;(function go(){if(window.zlActualizar){try{window.zlActualizar(JSON.parse(t))}catch(e){}}else if(++n<40)setTimeout(go,250)})()});return Promise.resolve(resp(cD))}
+    return fresh.then(function(t){return t?resp(t):nf(u,o)})}
+  return nf(u,o)};
   var timer=setTimeout(fail,25000);
-  fetch(API+'?api=pagina').then(function(r){if(!r.ok)throw Error('http');return r.text()}).then(function(h){
-    if(done)return;if(h.indexOf('<html')<0)throw Error('formato');
-    done=true;clearTimeout(timer);document.open();document.write(h);document.close();if(!document.title)document.title='ZARA Lencería · Colección';[['apple-touch-icon','/apple-touch-icon.png','180x180'],['icon','/icon-192.png','192x192']].forEach(function(x){var l=document.createElement('link');l.rel=x[0];l.href=x[1];l.setAttribute('sizes',x[2]);document.head.appendChild(l)});var t=document.createElement('meta');t.name='apple-mobile-web-app-title';t.content='ZARA Lencería';document.head.appendChild(t);
-  }).catch(function(){clearTimeout(timer);fail()});
+  var pg=fetch(API+'?api=pagina').then(function(r){if(!r.ok)throw Error('http');return r.text()}).then(function(h){if(h.indexOf('<html')<0)throw Error('formato');ls('zlPagina1',h);return h});
+  if(cP){show(cP);pg.catch(function(){})}
+  else pg.then(function(h){if(!done)show(h)}).catch(function(){clearTimeout(timer);fail()});
 })();
 </script>
 </body>
