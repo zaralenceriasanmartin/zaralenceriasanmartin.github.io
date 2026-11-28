@@ -44,7 +44,7 @@
   return nf(u,o)};
   var timer=setTimeout(fail,25000);
   var pg=fetch(API+'?api=pagina').then(function(r){if(!r.ok)throw Error('http');return r.text()}).then(function(h){if(h.indexOf('<html')<0)throw Error('formato');ls('zlPagina1',h);return h});
-  if(cP){show(cP);pg.catch(function(){})}
+  if(cP){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){show(cP)});else show(cP);pg.catch(function(){})}
   else pg.then(function(h){if(!done)show(h)}).catch(function(){clearTimeout(timer);fail()});
 })();
 </script>
